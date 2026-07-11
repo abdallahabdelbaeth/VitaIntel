@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Terms of Use | VitaIntel{% endblock %}
+{% block meta_description %}Terms of use for the VitaIntel website.{% endblock %}
+{% block extra_css %}
+<style>
+.legal-section { padding: 140px 0 80px; max-width: 850px; margin: 0 auto; }
+.legal-section h1 { margin-bottom: 20px; }
+.legal-section h2 { margin: 30px 0 10px; font-size: 1.3rem; color: var(--secondary); }
+.legal-section p, .legal-section li { margin-bottom: 10px; line-height: 1.7; }
+.legal-note { background: var(--bg-card); border-left: 3px solid var(--secondary); padding: 15px 20px; border-radius: 6px; margin-bottom: 30px; font-size: 0.9rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container legal-section">
+    <h1 class="glow-text">Terms of Use</h1>
+    <div class="legal-note">
+        <strong>Placeholder notice:</strong> This is a draft template. Have it reviewed by someone with legal expertise before launch, especially the medical-disclaimer language below — that part matters a lot for a cancer-detection product.
+    </div>
+
+    <h2>Not a medical device (yet)</h2>
+    <p>VitaIntel is a research and development project. Nothing on this website, in its portfolio descriptions, or in its blog posts constitutes medical advice, a diagnosis, or a certified diagnostic tool. VitaIntel is not currently cleared or certified by the Egyptian Drug Authority (EDA) or any other regulatory body as a medical device. Regulatory classification is in progress.</p>
+
+    <h2>Use of this site</h2>
+    <p>Content on this site — including portfolio and blog pages — describes VitaIntel's research direction and, where noted, benchmarks reported in published third-party research. It should not be read as a claim that VitaIntel has already achieved or deployed those results, unless explicitly stated.</p>
+
+    <h2>Intellectual property</h2>
+    <p>All content on this site is the property of VitaIntel unless otherwise credited.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms can be sent through the contact form on the homepage.</p>
+</div>
+{% endblock %}

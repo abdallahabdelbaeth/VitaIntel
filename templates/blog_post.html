@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ post.page_title }}{% endblock %}
+{% block meta_description %}{{ post.description or (post.page_title ~ ' — VitaIntel blog') }}{% endblock %}
+{% block og_title %}{{ post.page_title }}{% endblock %}
+{% block og_description %}{{ post.description or (post.page_title ~ ' — VitaIntel blog') }}{% endblock %}
+
+{% block extra_css %}
+<style>
+{{ post.style_css|safe }}
+.research-note {
+    max-width: 800px;
+    margin: 30px auto 0;
+    padding: 15px 20px;
+    background: var(--bg-card);
+    border-left: 3px solid var(--secondary);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div data-aos="fade-up">
+{{ post.raw_body|safe }}
+</div>
+<div class="container">
+    <div class="research-note">
+        Figures referencing "published research" summarize benchmarks reported in peer-reviewed literature on AI-based cancer diagnostics, not independently validated results from VitaIntel's own models unless a specific reference is linked.
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1141 @@
+{% extends "base.html" %}
+{% block title %}VitaIntel | AI-Driven Biomedical Breakthroughs{% endblock %}
+{% block meta_description %}VitaIntel combines AI and genomic science to pioneer precision healthcare and early breast cancer detection for Egyptian hospitals and radiology centers.{% endblock %}
+{% set active_page = 'home' %}
+
+{% block extra_css %}
+<style>
+        :root {
+            --primary: #2095dd;
+            --primary-dark: #2d9cea;
+            --secondary: #0066cc;
+            --dark: #333333;
+            --light: #ffffff;
+            --accent-blue: #0066cc;
+            --accent-purple: #4c79af;
+            --font-main: 'Poppins', sans-serif;
+            --bg-main: var(--light);
+            --bg-section: linear-gradient(to bottom, #f5f5f5, #ffffff);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-color: var(--dark);
+            --border-color: rgba(112, 200, 255, 0.3);
+            --glow-shadow: 0 0 15px rgba(112, 200, 255, 0.3);
+            --error-color: #ff4d4d;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .glow-text {
+            text-shadow: 0 0 8px rgba(112, 200, 255, 0.3);
+        }
+        .glow-box {
+            box-shadow: var(--glow-shadow);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: transparent;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            background: var(--bg-section);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #2a86c8 ;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+            color: var(--primary-dark);
+        }
+        .logo img {
+            margin-right: 5px;
+            width: 60px;
+            height: 60px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .hamburger:hover {
+            transform: rotate(90deg);
+        }
+        section {
+            padding: 120px 0;
+            background: var(--bg-section);
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        /* Enhanced Particle Animations */
+        .particle {
+            position: absolute;
+            width: 12px; /* Increased size */
+            height: 12px;
+            background: var(--secondary);
+            border-radius: 50%;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(0, 102, 204, 0.5));
+            z-index: 0;
+            animation: particleFloat 15s linear infinite;
+        }
+        @keyframes particleFloat {
+            0% { 
+                transform: translateY(0) translateX(0); 
+                opacity: 0.6; 
+            }
+            50% { 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: translateY(-200vh) translateX(60px); /* Taller animation */
+                opacity: 0; 
+            }
+        }
+        
+        /* Enhanced Star Animations */
+        .stars {
+            position: absolute;
+            width: 4px; /* Larger stars */
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 50%;
+            filter: drop-shadow(0 0 3px rgba(10, 111, 211, 0.7));
+            z-index: 0;
+            animation: animStar 80s linear infinite;
+        }
+        @keyframes animStar {
+            from { 
+                transform: translateY(0); 
+            }
+            to { 
+                transform: translateY(-200vh); /* Taller animation */
+            }
+        }
+        
+        #contact {
+            background: var(--bg-main);
+        }
+        .section-title {
+            font-size: 3rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .section-subtitle {
+            font-size: 1.3rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+        #home {
+            min-height: 120vh;
+            background: var(--bg-section);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s ease;
+        }
+        .hero-subtitle {
+            font-size: 1.6rem;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 1s ease 0.3s;
+        }
+        .typed-cursor {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cta-button {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--light);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 0.5s;
+        }
+        .cta-button:hover {
+            transform: scale(1.08);
+            box-shadow: var(--glow-shadow);
+        }
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            padding: 14px 40px;
+            color: var(--secondary);
+        }
+        .cta-button.secondary:hover {
+            background: var(--secondary);
+            color: var(--light);
+        }
+        .dna-container {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 500px;
+            z-index: 1;
+            opacity: 0.7;
+            animation: fadeIn 2s ease 1s forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .dna-strand {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .dna-node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--secondary);
+            border-radius: 50%;
+            filter: drop-shadow(0 0 5px rgba(0, 102, 204, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .page-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.1s ease;
+        }
+        .services-grid, .portfolio-grid, .blog-grid, .team-grid, .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card, .portfolio-card, .blog-card, .team-card, .testimonial-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-color);
+            display: block;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover, .portfolio-card:hover, .blog-card:hover, .team-card:hover, .testimonial-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: var(--light);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 20px rgba(0, 102, 204, 0.1);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 102, 204, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .view-project {
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover .service-icon, 
+        .portfolio-card:hover i, 
+        .blog-card:hover i, 
+        .team-card:hover i, 
+        .testimonial-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+            color: var(--primary-dark);
+        }
+        .service-card h3, 
+        .portfolio-card h3, 
+        .blog-card h3, 
+        .team-card h3, 
+        .testimonial-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .service-card h3 i, 
+        .portfolio-card h3 i, 
+        .blog-card h3 i, 
+        .team-card h3 i, 
+        .testimonial-card h3 i {
+            color: var(--accent-purple);
+        }
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .team-card:hover img {
+            border-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        .team-card .social-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: var(--light);
+            transform: translateY(-2px);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s ease;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .modal-close:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 2000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .about-image {
+            width: 350px;
+            height: 350px;
+            border-radius: 70%;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.8s ease 0.2s;
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .about-image:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 102, 204, 0.2);
+        }
+        .about-image:hover img {
+            transform: scale(1.1);
+        }
+        .about-text {
+            flex: 1;
+            text-align: left;
+            min-width: 200px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.8s ease 0.3s;
+        }
+        .about-text p {
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+        }
+        .timeline {
+            margin-top: 40px;
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.8s ease;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 10px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+        }
+        .timeline-item h4 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        .specialization {
+            color: var(--accent-purple);
+            background: rgba(76, 121, 175, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .linkedin-link {
+           display: inline-flex;
+           align-items: center;
+           gap: 5px;
+           margin-top: 8px;
+           font-size: 0.9rem;
+           color: #0A66C2; /* لون لينكدان */
+           text-decoration: none;
+           font-weight: 500;
+           transition: color 0.3s ease;
+        }
+
+      .linkedin-link:hover {
+           color: #004182; /* أغمق عند الهوفر */
+       }
+
+        .contact-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .contact-info, .contact-form {
+            max-width: 600px;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-info a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .contact-info a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--light);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            transition: all 0.3s ease;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .contact-form button {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--light);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .contact-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        .form-error {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            display: none;
+            margin-bottom: 10px;
+    
+        }
+
+        .highlight-number {
+            color: var(--accent-purple);
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .highlight-number:hover {
+            color: var(--secondary);
+        }
+        .highlight-number::after {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            font-size: 0.7rem;
+            color: var(--accent-purple);
+        }
+
+        
+        footer {
+            background: var(--bg-section);
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            transition: all 0.3s ease;
+        }
+        .footer-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        .footer-section p, .footer-section ul {
+            font-size: 0.9rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        .social-links a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: scale(1.3);
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--secondary);
+            color: var(--light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0) translateX(0) scale(1);
+        }
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+            .about-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .about-image {
+                margin-bottom: 20px;
+            }
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .footer-section {
+                text-align: center;
+                min-width: 100%;
+                margin-bottom: 20px;
+            }
+            .hamburger {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-section);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .dna-container {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+    <section id="home">
+        <!-- Enhanced background particles -->
+        <div class="particle" style="left: 15%; top: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 55%; top: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 25%; top: 60%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 75%; top: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 10%; top: 80%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 85%; top: 20%; animation-delay: 1s;"></div>
+        
+        <!-- Enhanced stars -->
+        <div class="stars" style="left: 10%; top: 10%; animation-delay: 0s;"></div>
+        <div class="stars" style="left: 20%; top: 30%; animation-delay: 2s;"></div>
+        <div class="stars" style="left: 30%; top: 50%; animation-delay: 4s;"></div>
+        <div class="stars" style="left: 40%; top: 70%; animation-delay: 6s;"></div>
+        <div class="stars" style="left: 50%; top: 90%; animation-delay: 8s;"></div>
+        <div class="stars" style="left: 60%; top: 20%; animation-delay: 10s;"></div>
+        <div class="stars" style="left: 70%; top: 40%; animation-delay: 12s;"></div>
+        <div class="stars" style="left: 80%; top: 60%; animation-delay: 14s;"></div>
+        <div class="stars" style="left: 90%; top: 80%; animation-delay: 16s;"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title glow-text">Reimagining Medicine with AI</h1>
+                <p class="hero-subtitle" id="typedSubtitle"></p>
+                <a href="{{ url_for('about') }}" class="cta-button">About VitaIntel</a>
+                    <div class="dna-container">
+                    <div class="dna-strand" id="dna"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services">
+        <div class="particle" style="left: 20%; top: 10%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 70%; top: 30%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 40%; top: 60%; animation-delay: 3s;"></div>
+        <div class="container">
+            <h2 class="section-title glow-text" data-aos="fade-up"><i class="fas fa-cogs" aria-label="Services Icon"></i> Our Solutions</h2>
+            <p class="section-subtitle" data-aos="fade-up">Discover our innovative AI-driven biomedical solutions.</p>
+            <div class="services-grid">
+                <div class="service-card" data-modal="genomic-ai" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-icon"><i class="fas fa-dna" aria-label="Genomics Icon"></i></div>
+                    <h3>Genomic AI</h3>
+                    <p>Deep learning algorithms that analyze genetic data to predict disease risks and optimize treatments.</p>
+                </div>
+                <div class="service-card" data-modal="diagnostic-imaging" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon"><i class="fas fa-image" aria-label="Imaging Icon"></i></div>
+                    <h3>Diagnostic Imaging</h3>
+                    <p>Computer vision systems being developed to detect anomalies in medical scans, targeting benchmarks reported in published research.</p>
+                </div>
+                <div class="service-card" data-modal="computational-biology" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon"><i class="fas fa-microscope" aria-label="Biology Icon"></i></div>
+                    <h3>Computational Biology</h3>
+                    <p>AI-driven analysis of biological data to personalize insights for cancer research and treatments.</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="genomic-ai">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>Genomic AI</h3>
+                <p>Our Genomic AI leverages deep learning to analyze complex genetic datasets, enabling precise disease risk predictions and tailored treatment plans.</p> <br>
+                <a href="{{ url_for('service_detail', slug='genomic-ai')}}" class="cta-button secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="modal" id="diagnostic-imaging">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>Diagnostic Imaging</h3>
+                <p>Our computer vision models are being developed to detect anomalies in medical imaging, aiming for the <a class="highlight-number">99.2%</a> accuracy reported in published research on comparable systems.</p> <br>
+                <a href="{{ url_for('service_detail', slug='diagnostic-imaging')}}" class="cta-button secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="modal" id="computational-biology">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>Computational Biology</h3>
+                <p>We use AI to analyze biological data, providing personalized insights for cancer research and treatment development.</p> <br>
+                <a href="{{ url_for('service_detail', slug='computational-biology')}}" class="cta-button secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+    <section id="portfolio">
+        <div class="particle" style="left: 25%; top: 15%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 65%; top: 35%; animation-delay: 4s;"></div>
+        <div class="container">
+            <h2 class="section-title glow-text" data-aos="fade-up"><i class="fas fa-briefcase" aria-label="Portfolio Icon"></i> Our Portfolio</h2>
+            <p class="section-subtitle" data-aos="fade-up">Discover how VitaIntel's AI-powered solutions have transformed healthcare.</p>
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="cancer">Cancer Detection</button>
+                <button class="filter-btn" data-filter="genomics">Genomics</button>
+                <button class="filter-btn" data-filter="clinical">Clinical Trials</button>
+            </div>
+            <div class="portfolio-grid">
+                <a href="{{ url_for('portfolio_detail', slug='cancer-detection') }}" class="portfolio-card" data-category="cancer" data-aos="fade-up" data-aos-delay="0">
+                    <h3><i class="fas fa-heartbeat" aria-label="Cancer Detection Icon"></i> AI-Driven Cancer Detection</h3>
+                    <p>Developing a deep learning model for early-stage cancer detection, targeting the accuracy benchmarks reported in published research.</p>
+                    <div class="portfolio-overlay">
+                        <span class="view-project">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="{{ url_for('portfolio_detail', slug='genomic-risk') }}" class="portfolio-card" data-category="genomics" data-aos="fade-up" data-aos-delay="100">
+                    <h3><i class="fas fa-dna" aria-label="Genomics Icon"></i> Genomic Risk Prediction</h3>
+                    <p>Created an AI platform to predict disease risks for personalized treatment plans.</p>
+                    <div class="portfolio-overlay">
+                        <span class="view-project">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="{{ url_for('portfolio_detail', slug='ai-history') }}" class="portfolio-card" data-category="genomics" data-aos="fade-up" data-aos-delay="200">
+                    <h3><i class="fas fa-microscope" aria-label="Biology Icon"></i> AI in Cancer: A Brief History</h3>
+                    <p>An interactive timeline of how AI has evolved in oncology, from the 1980s to today.</p>
+                    <div class="portfolio-overlay">
+                        <span class="view-project">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="{{ url_for('portfolio_detail', slug='precision-oncology') }}" class="portfolio-card" data-category="cancer" data-aos="fade-up" data-aos-delay="300">
+                    <h3><i class="fas fa-syringe" aria-label="Oncology Icon"></i> Precision Oncology</h3>
+                    <p>Exploring AI-driven tools to personalize cancer therapies, guided by outcome improvements reported in published research.</p>
+                    <div class="portfolio-overlay">
+                        <span class="view-project">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="{{ url_for('portfolio_detail', slug='single-cell-sequencing') }}" class="portfolio-card" data-category="genomics" data-aos="fade-up" data-aos-delay="400">
+                    <h3><i class="fas fa-cell" aria-label="Cell Icon"></i> Single-Cell Sequencing</h3>
+                    <p>Created a platform for single-cell RNA analysis, identifying novel biomarkers.</p>
+                    <div class="portfolio-overlay">
+                        <span class="view-project">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="{{ url_for('portfolio_detail', slug='ai-clinical-trials') }}" class="portfolio-card" data-category="clinical" data-aos="fade-up" data-aos-delay="500">
+                    <h3><i class="fas fa-vial" aria-label="Clinical Trials Icon"></i> AI-Enhanced Clinical Trials</h3>
+                    <p>A concept for AI-optimized clinical trial design, informed by published research on recruitment efficiency.</p>
+                    <div class="portfolio-overlay">
+                        <span class="view-project">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section id="blog">
+        <div class="particle" style="left: 30%; top: 20%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 80%; top: 40%; animation-delay: 5s;"></div>
+        <div class="container">
+            <h2 class="section-title glow-text" data-aos="fade-up"><i class="fas fa-blog" aria-label="Blog Icon"></i> Our Blog</h2>
+            <p class="section-subtitle" data-aos="fade-up">Stay updated with the latest insights on AI and biomedical innovation.</p>
+            <div class="blog-grid">
+                <div class="blog-card" data-modal="ai-healthcare" data-aos="fade-up" data-aos-delay="0">
+                    <h3><i class="fas fa-heart" aria-label="Healthcare Icon"></i> The Future of AI in Healthcare</h3>
+                    <p>Exploring how AI is revolutionizing diagnostics and treatment personalization.</p> <br>
+                    <button class="cta-button secondary read-more">Read More</button>
+                </div>
+                <div class="blog-card" data-modal="genomics-ml" data-aos="fade-up" data-aos-delay="100">
+                    <h3><i class="fas fa-dna" aria-label="Genomics Icon"></i> Genomics and Machine Learning</h3>
+                    <p>How VitaIntel's ML models are unlocking new possibilities in genomics.</p> <br>
+                    <button class="cta-button secondary read-more">Read More</button>
+                </div>
+                <div class="blog-card" data-modal="comp-bio" data-aos="fade-up" data-aos-delay="200">
+                    <h3><i class="fas fa-microscope" aria-label="Biology Icon"></i> AI in Computational Biology</h3>
+                    <p>Discover how AI is transforming genetic research and personalized medicine.</p> <br>
+                    <button class="cta-button secondary read-more">Read More</button>
+                </div>
+                <div class="blog-card" data-modal="precision-med" data-aos="fade-up" data-aos-delay="300">
+                    <h3><i class="fas fa-syringe" aria-label="Medicine Icon"></i> Precision Medicine Trends</h3>
+                    <p>Insights into how AI is shaping the future of personalized healthcare.</p> <br>
+                    <button class="cta-button secondary read-more">Read More</button>
+                </div>
+                <div class="blog-card" data-modal="clinical-trials-blog" data-aos="fade-up" data-aos-delay="400">
+                    <h3><i class="fas fa-vial" aria-label="Clinical Trials Icon"></i> AI in Clinical Trials</h3>
+                    <p>Learn how AI is streamlining clinical research for faster outcomes.</p> <br>
+                    <button class="cta-button secondary read-more">Read More</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="ai-healthcare">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>The Future of AI in Healthcare</h3>
+                <p>AI is set to transform healthcare by enabling faster diagnostics, personalized treatments, and efficient clinical trials. Learn more about its potential.</p> <br>
+                <a href="{{ url_for('blog_post', slug='ai-healthcare') }}" class="cta-button secondary">Full Article</a>
+            </div>
+        </div>
+        <div class="modal" id="genomics-ml">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>Genomics and Machine Learning</h3>
+                <p>VitaIntel's machine learning models are unlocking new possibilities in genomics, from disease prediction to personalized therapies.</p> <br>
+                <a href="{{ url_for('blog_post', slug='genomics-ml') }}" class="cta-button secondary">Full Article</a>
+            </div>
+        </div>
+        <div class="modal" id="comp-bio">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>AI in Computational Biology</h3>
+                <p>Explore how AI is revolutionizing genetic research and enabling breakthroughs in personalized medicine.</p> <br>
+                <a href="{{ url_for('blog_post', slug='comp-bio') }}" class="cta-button secondary">Full Article</a>
+            </div>
+        </div>
+        <div class="modal" id="precision-med">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>Precision Medicine Trends</h3>
+                <p>Discover the latest trends in precision medicine and how AI is driving personalized healthcare solutions.</p> <br>
+                <a href="{{ url_for('blog_post', slug='precision-med') }}" class="cta-button secondary">Full Article</a>
+            </div>
+        </div>
+        <div class="modal" id="clinical-trials-blog">
+            <div class="modal-content">
+                <span class="modal-close">×</span>
+                <h3>AI in Clinical Trials</h3>
+                <p>Learn how AI is streamlining clinical research, reducing costs, and accelerating drug development.</p> <br>
+                <a href="{{ url_for('blog_post', slug='clinical-trials') }}" class="cta-button secondary">Full Article</a>
+            </div>
+        </div>
+    </section>
+   <section id="testimonials">
+    <div class="particle" style="left: 40%; top: 20%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 35%; top: 25%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 85%; top: 45%; animation-delay: 4s;"></div>
+
+    <div class="container">
+        <h2 class="section-title glow-text" data-aos="fade-up">
+            <i class="fas fa-quote-left" aria-label="Testimonials Icon"></i>
+            What Our Testimonials Say
+        </h2>
+        <p class="section-subtitle" data-aos="fade-up">
+            Hear from those who have collaborated with VitaIntel to transform healthcare.
+        </p>
+
+        <div class="testimonials-carousel">
+            <div class="testimonials-wrapper">
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="testimonial-text">
+                                "VitaIntel's concept is absolutely brilliant! The way they blend AI with healthcare is revolutionary, and I truly believe they're building an incredible company that will redefine the future of medicine."
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-info">
+                                    <h4>Dr. Mohamed Ewida</h4>
+                                    <div class="author-title">
+                                        <span class="title-badge">Technical Support Lead</span>
+                                        <span class="company"> of 4Genetics</span> <Br>
+                                          <a href="https://www.linkedin.com/in/ewedaa?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B01yFd2dbSsiILLaNGgTJLA%3D%3D" target="_blank" class="linkedin-link">
+                                               <i class="fab fa-linkedin"></i> 
+                                               </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> <!-- end testimonial-content -->
+                    </div> <!-- end testimonial-card -->
+                </div> <!-- end testimonials-grid -->
+            </div> <!-- end testimonials-wrapper -->
+        </div> <!-- end testimonials-carousel -->
+    </div> <!-- end container -->
+</section>
+
+    <section id="contact">
+        <div class="particle" style="left: 45%; top: 15%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 95%; top: 35%; animation-delay: 4s;"></div>
+        <div class="container">
+            <h2 class="section-title glow-text" data-aos="fade-up"><i class="fas fa-envelope" aria-label="Contact Icon"></i> Connect With VitaIntel</h2>
+            <p class="section-subtitle" data-aos="fade-up">Reach out to explore how our AI-powered solutions can transform healthcare.</p>
+            <div class="contact-container">
+                <div class="contact-info glow-box">
+                    <h3>Our <span class="specialization">Contact Details</span></h3>
+                    <p><i class="fas fa-map-marker-alt" aria-label="Location Icon"></i> 6th of October, Giza, Egypt</p>
+                    <p><i class="fas fa-phone" aria-label="Phone Icon"></i> <a href="tel:+201124651928">+20 11 2465 1928</a></p>
+                    <p><i class="fas fa-envelope" aria-label="Email Icon"></i> <a href="mailto:info@vitaintel.tech">info@vitaintel.tech</a></p>
+                    <div class="social-links">
+                        <a href="https://x.com/VitaIntel" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com/company/vitaintel" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.facebook.com/share/1aKs3Y2abe/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                    <br>
+                </div>
+                <form action="/submit_contact" method="POST" class="contact-form glow-box" id="contactForm" onsubmit="return validateForm()">
+                   <h3>Send Us a Message</h3>
+
+                <!-- Honeypot field -->
+                <input type="text" name="website" style="display: none;">
+
+            <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <div class="form-error" id="nameError">Please enter a valid name.</div>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <div class="form-error" id="emailError">Please enter a valid email.</div>
+
+            <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+                <div class="form-error" id="messageError">Please enter a message.</div>
+
+            <button type="submit">Send Message</button>
+            <div id="responseMessage" style="display: none; color: var(--secondary); margin-top: 10px;"></div>
+            </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

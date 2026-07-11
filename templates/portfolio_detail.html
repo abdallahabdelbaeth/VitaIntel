@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ item.page_title }}{% endblock %}
+{% block meta_description %}{{ item.description or (item.page_title ~ ' — VitaIntel portfolio') }}{% endblock %}
+{% block og_title %}{{ item.page_title }}{% endblock %}
+{% block og_description %}{{ item.description or (item.page_title ~ ' — VitaIntel portfolio') }}{% endblock %}
+
+{% block extra_css %}
+<style>
+{{ item.style_css|safe }}
+.research-note {
+    max-width: 800px;
+    margin: 30px auto 0;
+    padding: 15px 20px;
+    background: var(--bg-card);
+    border-left: 3px solid var(--secondary);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div data-aos="fade-up">
+{{ item.raw_body|safe }}
+</div>
+<div class="container">
+    <div class="research-note">
+        VitaIntel is currently in R&amp;D and regulatory-navigation stage. Where this page cites a percentage or outcome, it reflects benchmarks reported in published research (linked where available), not a claim that VitaIntel has already achieved or deployed that result.
+    </div>
+</div>
+{% endblock %}

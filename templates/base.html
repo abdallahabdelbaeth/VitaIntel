@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}VitaIntel combines AI and genomic science to pioneer precision healthcare and early breast cancer detection for Egyptian hospitals and radiology centers.{% endblock %}">
+    <meta name="keywords" content="AI in healthcare, biomedicine, breast cancer detection, genomics, Egypt, VitaIntel">
+    <meta property="og:title" content="{% block og_title %}VitaIntel | AI-Driven Biomedical Breakthroughs{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Discover how VitaIntel uses AI to support early breast cancer detection and precision medicine.{% endblock %}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <title>{% block title %}VitaIntel{% endblock %}</title>
+    <link rel="canonical" href="{{ request.url }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block structured_data %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "VitaIntel",
+      "url": "https://vitaintel.tech",
+      "logo": "{{ url_for('static', filename='images/VitaIntel_logo.svg', _external=True) }}",
+      "description": "AI-driven early breast cancer detection for Egyptian hospitals and radiology centers.",
+      "sameAs": [
+        "https://x.com/VitaIntel",
+        "https://linkedin.com/company/vitaintel",
+        "https://www.facebook.com/share/1aKs3Y2abe/"
+      ]
+    }
+    </script>
+    {% endblock %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="page-progress"><div class="progress-bar"></div></div>
+
+    <header>
+        <div class="container">
+            <nav aria-label="Main navigation">
+                <a class="logo" href="{{ url_for('index') }}">
+                    <img src="{{ url_for('static', filename='images/VitaIntel_logo.svg') }}" alt="VitaIntel logo" width="70" height="70">
+                    VitaIntel
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="{{ url_for('index') }}#home" class="scroll-link {{ 'active' if active_page == 'home' }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" class="{{ 'active' if active_page == 'about' }}">About</a></li>
+                    <li><a href="{{ url_for('index') }}#services" class="scroll-link {{ 'active' if active_page == 'services' }}">Services</a></li>
+                    <li><a href="{{ url_for('index') }}#portfolio" class="scroll-link {{ 'active' if active_page == 'portfolio' }}">Portfolio</a></li>
+                    <li><a href="{{ url_for('index') }}#blog" class="scroll-link {{ 'active' if active_page == 'blog' }}">Blog</a></li>
+                    <li><a href="{{ url_for('index') }}#testimonials" class="scroll-link">Testimonials</a></li>
+                    <li><a href="{{ url_for('index') }}#contact" class="scroll-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h4>About VitaIntel</h4>
+                    <p>VitaIntel is an Egyptian AI healthtech project focused on early breast cancer detection for hospitals and radiology centers. Currently in R&amp;D and regulatory-navigation stage.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}#home" class="scroll-link">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('index') }}#services" class="scroll-link">Services</a></li>
+                        <li><a href="{{ url_for('index') }}#portfolio" class="scroll-link">Portfolio</a></li>
+                        <li><a href="{{ url_for('index') }}#blog" class="scroll-link">Blog</a></li>
+                        <li><a href="{{ url_for('index') }}#contact" class="scroll-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://x.com/VitaIntel" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com/company/vitaintel" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.facebook.com/share/1aKs3Y2abe/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p>&copy; 2026 VitaIntel. All rights reserved.</p>
+            <p class="legal-links">
+                <a href="{{ url_for('privacy') }}">Privacy Policy</a> ·
+                <a href="{{ url_for('terms') }}">Terms of Use</a>
+            </p>
+            <p class="disclaimer">VitaIntel is a research and development project and is not yet a certified medical device. It is not intended to diagnose, treat, or replace professional medical judgment. Regulatory classification with the Egyptian Drug Authority (EDA) is in progress.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

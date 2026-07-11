@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy | VitaIntel{% endblock %}
+{% block meta_description %}How VitaIntel handles data.{% endblock %}
+{% block extra_css %}
+<style>
+.legal-section { padding: 140px 0 80px; max-width: 850px; margin: 0 auto; }
+.legal-section h1 { margin-bottom: 20px; }
+.legal-section h2 { margin: 30px 0 10px; font-size: 1.3rem; color: var(--secondary); }
+.legal-section p, .legal-section li { margin-bottom: 10px; line-height: 1.7; }
+.legal-note { background: var(--bg-card); border-left: 3px solid var(--secondary); padding: 15px 20px; border-radius: 6px; margin-bottom: 30px; font-size: 0.9rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container legal-section">
+    <h1 class="glow-text">Privacy Policy</h1>
+    <div class="legal-note">
+        <strong>Placeholder notice:</strong> This is a draft template, not a finished legal document. Before VitaIntel handles any real patient or medical imaging data, this page needs to be completed with actual details — what data is collected, how it's stored, who it's shared with, retention periods, and compliance with Egyptian data protection law and any applicable medical-data regulations. Please have this reviewed by someone with legal expertise before launch.
+    </div>
+
+    <h2>What this page will cover</h2>
+    <ul>
+        <li>What personal or medical data VitaIntel collects (e.g. contact form submissions, and — once applicable — any imaging or clinical data handled on behalf of partner hospitals).</li>
+        <li>How data is stored and secured.</li>
+        <li>Who data is shared with, if anyone (e.g. hospital partners, cloud infrastructure providers).</li>
+        <li>How long data is retained and how someone can request deletion.</li>
+        <li>Contact information for privacy-related questions.</li>
+    </ul>
+
+    <h2>Current state</h2>
+    <p>Today, VitaIntel's website only collects the information submitted through the contact form (name, email, message). No medical or imaging data is currently collected through this website.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions, reach out via the contact form on the homepage.</p>
+</div>
+{% endblock %}

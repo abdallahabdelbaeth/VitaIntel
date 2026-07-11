@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | VitaIntel{% endblock %}
+{% block extra_css %}
+<style>
+.not-found { padding: 160px 20px 100px; text-align: center; }
+.not-found h1 { font-size: 3rem; margin-bottom: 15px; }
+.not-found p { margin-bottom: 25px; opacity: 0.8; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="not-found">
+    <h1 class="glow-text">404</h1>
+    <p>This page doesn't exist — it may have moved.</p>
+    <a href="{{ url_for('index') }}" class="cta-button">Back to Home</a>
+</div>
+{% endblock %}
